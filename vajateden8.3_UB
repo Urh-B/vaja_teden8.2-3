@@ -1,0 +1,41 @@
+namespace ToDoList
+{
+    public partial class Form1 : Form
+    {
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        private void btnizvozi_Click(object sender, EventArgs e)
+        {
+            StreamWriter zapis = new StreamWriter("ToDoList.txt");
+
+            foreach (var item in listBox1.Items)
+            {
+                zapis.WriteLine(item);
+            }
+            zapis.Close();
+
+            MessageBox.Show("Zapis je izvožen!");
+        }
+
+        private void btndodaj_Click(object sender, EventArgs e)
+        {
+            if (txtnaloga.Text != "")
+            {
+                listBox1.Items.Add(txtnaloga.Text);
+                txtnaloga.Clear();
+                txtnaloga.Focus();
+            }
+        }
+
+        private void btnizbrisi_Click(object sender, EventArgs e)
+        {
+            if (listBox1.SelectedIndex != -1)
+            {
+                listBox1.Items.RemoveAt(listBox1.SelectedIndex);
+            }   
+        }
+    }
+}

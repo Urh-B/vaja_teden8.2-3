@@ -1,0 +1,39 @@
+namespace WinFormsApp1
+{
+    public partial class Form1 : Form
+    {
+        int sekunde = 0;
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        private void timer1_Tick(object sender, EventArgs e)
+        {
+            sekunde++;
+            int ure = sekunde / 3600;
+            int minute = (sekunde % 3600) / 60;
+            int sek = sekunde % 60;
+
+            lblcas.Text = ure.ToString
+           ("00") + ":" + minute.ToString("00") + ":" + sek.ToString("00");
+        }
+
+        private void btnStart_Click(object sender, EventArgs e)
+        {
+            timer1.Start();
+        }
+
+        private void btnStop_Click(object sender, EventArgs e)
+        {
+            timer1.Stop();
+        }
+
+        private void btnReset_Click(object sender, EventArgs e)
+        {
+            timer1.Stop();
+            sekunde = 0;
+            lblcas.Text = "00:00:00";
+        }
+    }
+}
